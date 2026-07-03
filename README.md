@@ -1,9 +1,27 @@
-# Tools (실행 파일)
+# CRISPR Literature Digest
 
-이 폴더에는 실제 작업을 수행하는 Python 파일들이 들어갑니다.
+An automated weekly digest system for CRISPR / prime-editing papers, built with Claude Code.
 
-## 공통 규칙
+## What it does
+- Automatically collects and filters new genome-editing papers each week
+- Summarizes each paper the way a researcher actually reads it:
+  key methods, figure analysis, and critical review of off-target data
+- Delivers the digest as a weekly email + PDF (and syncs to Notion)
 
-- 모든 API 키는 `.env` 파일에서 불러올 것
-- 오류 발생 시 3회 재시도 후 logs/ 에 기록
-- 실행 결과는 outputs/ 에 저장
+## Why
+Genome editing moves fast. This automates my own literature-review
+workflow so I can keep up without spending hours each week.
+Reports are generated in Korean, my working language.
+
+## Structure
+- `tools/` — pipeline scripts (fetch, analyze, report, email, Notion sync)
+- `workflows/` — scheduling / orchestration
+- `outputs/` — generated digests
+- `assets/`, `logs/`
+
+## Stack
+- Claude (Anthropic API) for reasoning & summarization
+- Python — see `requirements.txt`
+
+## Status
+Running live — I receive the digest every week.
