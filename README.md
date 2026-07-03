@@ -14,10 +14,13 @@ workflow so I can keep up without spending hours each week.
 Reports are generated in Korean, my working language.
 
 ## Structure
-- `tools/` — pipeline scripts (fetch, analyze, report, email, Notion sync)
-- `workflows/` — scheduling / orchestration
-- `outputs/` — generated digests
-- `assets/`, `logs/`
+- `fetch_papers.py` — collects new papers weekly
+- `analyze_trends.py` — filters and analyzes relevance
+- `generate_report.py` — summarizes papers (key methods, figures, off-target critique)
+- `send_email.py` — delivers the weekly digest
+- `sync_notion.py` / `notion_server.py` — syncs digest to Notion
+- `visualize_stats.py` — trend visualization
+- `run_pipeline.py` — orchestrates the full weekly run
 
 ## Stack
 - Claude (Anthropic API) for reasoning & summarization
